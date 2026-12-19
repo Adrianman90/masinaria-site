@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MASINARIA Publisher - authorization</title><link rel="stylesheet" href="stil.css"><body>
+<header><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></header>
+<h1>Authorization</h1><p id="m">Reading the authorization result...</p>
+<p><input id="c" readonly style="width:100%;font-size:16px;padding:8px"></p>
+<script>
+var q=new URLSearchParams(location.search),c=q.get('code'),e=q.get('error');
+var m=document.getElementById('m'),i=document.getElementById('c');
+if(c){m.textContent='Authorization complete. Copy this code back into MASINARIA Publisher on your computer (it expires in a few minutes):';i.value=c;i.select();}
+else{m.textContent='Authorization not completed'+(e?': '+e:'.');i.style.display='none';}
+</script>
+<footer><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></footer></body></html>
